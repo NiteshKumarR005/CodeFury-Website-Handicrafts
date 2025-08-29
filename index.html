@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shilpi Shastra Website</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom right, purple, lightblue, blue);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* Gradient text for Welcome to Shilpi Shastra */
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff, #7f00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            background-clip: text;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        section img {
+            border-radius: 10px;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .highlight {
+            color: darkgoldenrod;
+            font-weight: bold;
+        }
+        .tagline {
+            font-style: italic;
+            margin-top: 8px;
+            color: #555;
+        }
+
+        .projects-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background-color: #fffdd0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .project-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: lightblue;
+            color: #000;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .project-btn:hover {
+            background-color: #5dade2;
+        }
+
+        .chart-container {
+            margin-top: 30px;
+        }
+
+        form input, form button, form textarea {
+            width: 90%;
+            max-width: 400px;
+            padding: 10px;
+            margin: 8px auto;
+            display: block;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        form button {
+            background-color: lightblue;
+            color: black;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #5dade2;
+        }
+
+        footer {
+            background-color: rgba(51, 51, 51, 0.9);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <header>
+        <h1>Welcome to Shilpi Shastra</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#interests">My Interests</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>About <span class="highlight">Shilpi Shastra</span></h2>
+        <p class="tagline">"Kala meets Samskruthi"</p>
+        <p>
+            Shilpi Shastra is a journey of Indian art traditions, blending creativity with culture.
+            Ancient art forms like <b>Warli</b> — known for its tribal storytelling,
+            <b>Madhubani</b> — famous for vibrant colors and intricate patterns,
+            and <b>Tanjore paintings</b> — reflecting devotion and gold leaf work,
+            inspire our vision to celebrate heritage in the modern world.
+        </p>
+        <img src="https://via.placeholder.com/300x300.png?text=Profile+Picture" alt="Profile Picture">
+    </section>
+
+    <section id="interests">
+        <h2>My Interests</h2>
+        <div class="projects-boxes">
+            <div class="project-card">
+                Personal Interest
+                <button class="project-btn">Explore</button>
+            </div>
+            <div class="project-card">
+                To Discover
+                <button class="project-btn">Start</button>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h3>Interest Levels</h3>
+            <canvas id="projectChart"></canvas>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery" id="galleryContainer">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Warli_painting.jpg" alt="Warli Art">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Madhubani_Art.jpg" alt="Madhubani Art">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Thanjavur_painting.jpg" alt="Tanjore Art">
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="4" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Shilpi Shastra | <a href="#about" style="color:white;">Back to Top</a></p>
+    </footer>
+    </div>
+
+    <script>
+        console.log("Website loaded successfully!");
+
+        // Chart.js line chart
+        const ctx = document.getElementById('projectChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Personal Interest', 'To Discover'],
+                datasets: [{
+                    label: 'Interest Level %',
+                    data: [80, 60],
+                    borderColor: 'blue',
+                    backgroundColor: 'rgba(0, 0, 255, 0.2)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+
+        // Contact form handler
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been sent.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>

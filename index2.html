@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shilpi Shastras</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Poppins',sans-serif;background:#f5f6fa;color:#333}
+
+  /* HEADER */
+  header{
+    background:linear-gradient(90deg,#6a11cb,#2575fc,#00c6ff);
+    color:#fff;text-align:center;padding:40px 20px;position:relative
+  }
+  header h1{
+    margin:0;font-size:3rem;
+    font-weight:700;
+    background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  header p{
+    margin:8px 0 0;
+    font-size:1.4rem;
+    font-family:'Great Vibes',cursive;
+    color:#ffe066;
+  }
+
+  /* MENU BUTTON */
+  .menu{position:absolute;top:20px;right:20px;cursor:pointer}
+  .menu div{width:25px;height:4px;background:#fff;margin:4px;border-radius:2px}
+
+  /* POPUP MENU */
+  .popup-menu{
+    display:none;position:absolute;top:60px;right:20px;background:#fff;
+    width:220px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);overflow:hidden
+  }
+  .popup-menu.show{display:block}
+  .profile-info{text-align:center;padding:15px}
+  .profile-info img{width:60px;height:60px;border-radius:50%;object-fit:cover}
+  .profile-info h3{margin:10px 0 5px;font-size:1.1rem}
+  .profile-info p{margin:0;font-size:.9rem;color:#666}
+  .menu-options{list-style:none;margin:0;padding:0}
+  .menu-options li a{display:block;padding:12px;color:#333;text-decoration:none}
+  .menu-options li a:hover{background:#f0f0f0}
+  .sign-out{color:#e63946;font-weight:600}
+
+  /* ARTIST BIO */
+  .artist-bio{
+    background:#fff;margin:30px auto;padding:25px;border-radius:15px;max-width:850px;
+    text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.1)
+  }
+  .artist-bio img{
+    width:150px;height:150px;border-radius:50%;
+    border:5px solid #2575fc;object-fit:cover
+  }
+  .artist-bio h2{margin:15px 0 5px;font-size:1.8rem;color:#2575fc}
+  .artist-bio p{margin:5px 0;font-size:1rem;line-height:1.5;color:#444}
+  .artist-bio .highlight{color:#6a11cb;font-weight:600}
+
+  /* GALLERY */
+  .gallery-title{text-align:center;font-size:1.8rem;color:#2575fc;margin:20px 0}
+  .gallery{
+    display:grid;grid-auto-flow:column;grid-auto-columns:calc(33% - 15px);
+    gap:15px;overflow-x:auto;padding:20px;scroll-snap-type:x mandatory
+  }
+  .gallery img,.add-card{
+    width:100%;height:280px;object-fit:cover;border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);scroll-snap-align:start;
+    transition:.3s
+  }
+  .gallery img:hover{transform:scale(1.05)}
+  .add-card{
+    background:#2575fc;display:flex;justify-content:center;align-items:center;
+    font-size:3rem;color:#fff;cursor:pointer
+  }
+  .add-card:hover{background:#6a11cb;transform:scale(1.05)}
+
+  /* POPUP (ADD IMAGE) */
+  .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+    justify-content:center;align-items:center;z-index:999}
+  .popup.show{display:flex}
+  .popup .content{
+    background:linear-gradient(135deg,#6a11cb,#2575fc,#00c6ff);
+    padding:25px;border-radius:12px;text-align:center;position:relative;width:320px;color:#fff
+  }
+  .popup .content h3{margin-top:0}
+  .popup .close{position:absolute;top:10px;right:15px;cursor:pointer;font-size:1.5rem}
+  .upload-btn{
+    background:#fff;color:#2575fc;border:none;padding:10px 20px;border-radius:6px;
+    font-size:1rem;cursor:pointer;margin-top:15px;font-weight:600
+  }
+  .upload-btn:hover{background:#f0f0f0}
+  .options{display:none;flex-direction:column;gap:10px;margin-top:15px}
+  .options button{
+    padding:10px;border:none;border-radius:6px;cursor:pointer;font-weight:600
+  }
+  .options button:nth-child(1){background:#fff;color:#2575fc}
+  .options button:nth-child(2){background:#fff;color:#6a11cb}
+  .options button:hover{background:#e0e0e0}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Menu -->
+  <div class="menu" id="menuBtn"><div></div><div></div><div></div></div>
+
+  <!-- Popup Menu -->
+  <div class="popup-menu" id="popupMenu">
+    <div class="profile-info">
+      <img src="https://i.ibb.co/7g1b5pK/artist.jpg" alt="User">
+      <h3>Janaki Kumari</h3>
+      <p>ID: 12345</p>
+    </div>
+    <ul class="menu-options">
+      <li><a href="#">✏️ Edit Profile</a></li>
+      <li><a href="#">🔒 User Security</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+      <li><a href="#">⭐ Favourites</a></li>
+      <li><a href="#" class="sign-out">🚪 Sign Out</a></li>
+    </ul>
+  </div>
+
+  <!-- Title -->
+  <h1>Shilpi Shastras</h1>
+  <p>✨ Kala Meets Samskruthi ✨</p>
+</header>
+
+<div class="artist-bio">
+  <img src="https://i.ibb.co/NrXxPNt/indian-woman-artist.jpg" alt="Indian Woman Artist">
+  <h2>Janaki Kumari</h2>
+  <p class="highlight">Warli & Madhubani Artist | Maharashtra, India</p>
+  <p>For over <span class="highlight">15 years</span>, Janaki Kumari has been weaving stories through 
+     <span class="highlight">Warli</span> and <span class="highlight">Madhubani</span> art.  
+     Her vibrant strokes capture the rhythm of rural life and the timeless spirit of Indian tradition.</p>
+</div>
+
+<h2 class="gallery-title">🎨 Art Gallery</h2>
+<div class="gallery">
+  <img src="https://i.ibb.co/rspc9Dk/warli.jpg" alt="Warli Painting">
+  <img src="https://i.ibb.co/VJmM1T3/madhubani.jpg" alt="Madhubani Painting">
+  <img src="https://i.ibb.co/kcMwh6L/pithora.jpg" alt="Pithora Painting">
+  <div class="add-card" id="addPhoto">+</div>
+</div>
+
+<!-- Add Photo Popup -->
+<div class="popup" id="popup">
+  <div class="content">
+    <span class="close" id="close">&times;</span>
+    <h3>Add a New Photo</h3>
+    <button class="upload-btn" id="uploadBtn">Upload</button>
+    <div class="options" id="options">
+      <button>📷 Camera</button>
+      <button>📁 Browse</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const popupMenu=document.getElementById('popupMenu');
+menuBtn.addEventListener('click',()=>popupMenu.classList.toggle('show'));
+window.addEventListener('click',(e)=>{
+  if(!menuBtn.contains(e.target)&&!popupMenu.contains(e.target)) popupMenu.classList.remove('show');
+});
+
+const popup=document.getElementById("popup");
+const addBtn=document.getElementById("addPhoto");
+const close=document.getElementById("close");
+const uploadBtn=document.getElementById("uploadBtn");
+const options=document.getElementById("options");
+addBtn.onclick=()=>popup.classList.add("show");
+close.onclick=()=>popup.classList.remove("show");
+uploadBtn.onclick=()=>options.style.display=options.style.display==="flex"?"none":"flex";
+</script>
+
+</body>
+</html>
